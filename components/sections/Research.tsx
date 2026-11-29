@@ -1,106 +1,151 @@
 "use client";
 
 import { research } from "@/lib/data";
-import { Badge } from "../ui/badge";
-import { FileText, Award, Calendar, ArrowRight } from "lucide-react";
+import { Award, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Research() {
   return (
-    <section id="research" className="py-32 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
+    <section
+      id="research"
+      className="bg-[#F8FAFC] border-b border-[#E2E8F0]"
+    >
+      <div className="max-w-[1200px] mx-auto border-x border-transparent xl:border-[#E2E8F0]">
+        {/* Section Header */}
         <motion.div
-          className="max-w-3xl mb-20"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.4, ease: EASE }}
+          className="px-5 sm:px-8 lg:px-12 py-10 sm:py-12 border-b border-[#E2E8F0] flex flex-col md:flex-row md:items-end justify-between gap-4 bg-[#FFFFFF]"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Academic <span className="text-accent">Research</span></h2>
-          <p className="text-lg text-muted-foreground">
-            Formalizing security protocols and cryptographic implementations, validated by IEEE standards.
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-2">
+              03 / Academic Research
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0F172A]">
+              Research &amp; Publications
+            </h2>
+          </div>
+          <p className="text-sm text-[#475569] max-w-md leading-relaxed">
+            Graduate-level security research at Telkom University and IEEE-published cryptographic engineering.
           </p>
         </motion.div>
 
-        <div className="relative max-w-4xl mx-auto md:mx-0">
-          {/* Animated Timeline Line */}
-          <motion.div
-            className="absolute left-[7px] md:left-[11px] top-4 bottom-0 w-[2px] bg-gradient-to-b from-accent/50 via-primary/20 to-transparent"
-            initial={{ height: 0 }}
-            whileInView={{ height: "100%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-          />
+        {/* Vertical Timeline Ledger */}
+        <div className="px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+          <div className="relative max-w-4xl">
+            {/* Animated Vertical Spine */}
+            <motion.div
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, ease: EASE }}
+              style={{ originY: 0 }}
+              className="absolute left-[7px] top-3 bottom-3 w-[1.5px] bg-[#CBD5E1]"
+              aria-hidden="true"
+            />
 
-          <div className="space-y-16">
-            {research.map((item, index) => (
-              <motion.div
-                key={index}
-                className="relative pl-10 md:pl-16 group"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-              >
-                {/* Glowing timeline dot */}
-                <div className="absolute left-0 md:left-1 top-6 w-4 h-4 rounded-full bg-black border-2 border-accent/80 group-hover:border-accent group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(var(--color-accent),0.6)] transition-all duration-500 z-10 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent/0 group-hover:bg-accent transition-colors duration-500" />
-                </div>
+            <div className="space-y-8">
+              {research.map((item, idx) => {
+                const isPublished = item.status === "Published";
 
-                <div className="glass relative p-8 md:p-10 rounded-2xl border border-white/5 bg-black/40 hover:bg-black/60 transition-all duration-500 overflow-hidden group-hover:-translate-y-1">
+                return (
+                  <motion.article
+                    key={item.title}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{
+                      duration: 0.42,
+                      delay: idx * 0.1,
+                      ease: EASE,
+                    }}
+                    className="relative pl-8 sm:pl-12"
+                  >
+                    {/* Sharp Blue Timeline Node */}
+                    <span
+                      className={`absolute left-0 top-7 w-[15px] h-[15px] rounded-full border-2 border-[#2563EB] ${
+                        isPublished ? "bg-[#2563EB]" : "bg-[#FFFFFF]"
+                      }`}
+                      aria-hidden="true"
+                    />
 
-                  {/* Subtle hover gradient background */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Top border highlight */}
-                  <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  <div className="relative z-10">
-                    <div className="flex flex-wrap items-center gap-4 mb-6">
-                      <Badge variant={item.status === "Published" ? "default" : "outline"} className={item.status === "Published" ? "bg-accent/10 text-accent border-accent/30 hover:bg-accent/20" : "border-white/10 text-muted-foreground"}>
-                        <span className="text-[10px] uppercase tracking-widest font-bold">{item.status}</span>
-                      </Badge>
-                      <span className="text-[10px] uppercase tracking-widest text-primary font-bold">{item.type}</span>
-                      <span className="flex items-center gap-1.5 text-xs text-muted-foreground/60 font-mono tracking-wider">
-                        <Calendar className="w-3 h-3" />
-                        {item.year}
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl md:text-3xl font-bold mb-4 tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/60 transition-all duration-500">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-muted-foreground/80 leading-relaxed mb-8 max-w-2xl text-sm md:text-base">
-                      {item.description}
-                    </p>
-
-                    <div className="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-white/5">
-                      <div className="flex items-center gap-6">
-                        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-widest">
-                          <FileText className="w-4 h-4 text-primary/70" />
-                          {item.institution}
+                    {/* Crisp White Monograph Card */}
+                    <div className="bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors p-6 sm:p-8">
+                      {/* Top Meta Strip */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#F1F5F9]">
+                        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                          <span
+                            className={`px-2 py-0.5 rounded-sm font-semibold uppercase tracking-[0.08em] border ${
+                              isPublished
+                                ? "bg-[#2563EB] text-white border-[#2563EB]"
+                                : "bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1]"
+                            }`}
+                          >
+                            {item.status}
+                          </span>
+                          <span className="font-semibold text-[#0F172A] uppercase tracking-[0.06em]">
+                            {item.type}
+                          </span>
+                          <span className="text-[#CBD5E1]" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="text-[#475569]">
+                            {item.institution}
+                          </span>
                         </div>
-                        {item.status === "Published" && (
-                          <div className="flex items-center gap-2 text-xs font-mono text-accent uppercase tracking-widest">
-                            <Award className="w-4 h-4" />
-                            Best Paper Award
-                          </div>
-                        )}
+
+                        <span className="font-mono text-xs text-[#475569] tabular-nums">
+                          {item.year}
+                        </span>
                       </div>
 
-                      {item.link && item.link !== "#" && (
-                        <Link href={item.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors">
-                          Read Paper
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
+                      {/* Title */}
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] tracking-[-0.02em] leading-snug mb-3">
+                        {item.title}
+                      </h3>
+
+                      {/* Abstract / Description */}
+                      <p className="text-sm sm:text-[15px] text-[#475569] leading-[1.7] max-w-[66ch]">
+                        {item.description}
+                      </p>
+
+                      {/* Award or Paper Link Row */}
+                      {(item.award || (item.link && item.link !== "#")) && (
+                        <div className="mt-6 pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-4">
+                          {item.award && (
+                            <div className="inline-flex items-center gap-2 border-l-2 border-[#2563EB] pl-3 py-0.5">
+                              <Award
+                                className="w-4 h-4 text-[#2563EB]"
+                                aria-hidden="true"
+                              />
+                              <span className="font-mono text-xs font-semibold text-[#0F172A]">
+                                {item.award}
+                              </span>
+                            </div>
+                          )}
+
+                          {item.link && item.link !== "#" && (
+                            <a
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                            >
+                              <span>Read Publication</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

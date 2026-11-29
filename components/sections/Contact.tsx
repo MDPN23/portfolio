@@ -1,136 +1,181 @@
 "use client";
 
+import { useState } from "react";
 import { personalInfo } from "@/lib/data";
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
-import { Mail, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Mail, Check, Copy, ArrowUpRight, ArrowDownToLine } from "lucide-react";
 import { motion } from "framer-motion";
 
-export function Contact() {
-  return (
-    <section id="contact" className="pt-32 pb-12 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          className="glass p-12 md:p-20 rounded-[2.5rem] relative overflow-hidden text-center max-w-5xl mx-auto border border-white/5 bg-black/40"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* Background ambient glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+const EASE = [0.22, 1, 0.36, 1] as const;
 
+export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${personalInfo.email}`;
+    }
+  };
+
+  return (
+    <section id="contact" className="bg-[#FFFFFF]">
+      <div className="max-w-[1200px] mx-auto border-x border-transparent xl:border-[#E2E8F0]">
+        {/* Asymmetric 12-Column Contact Dossier */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#E2E8F0]">
+          {/* Left 5 cols: Direct Availability & CV */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-12 sm:py-16 flex flex-col justify-between gap-8"
           >
-            <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">
-              Let&apos;s Solve Your Next <br />
-              <span className="text-primary">Digital Challenge.</span>
-            </h2>
-            <p className="text-muted-foreground text-lg md:text-xl mb-16 max-w-2xl mx-auto leading-relaxed">
-              Ready to bridge the gap between complex business needs and digital solutions? Let&apos;s start a conversation.
-            </p>
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+                04 / Direct Contact
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] leading-tight text-[#0F172A] mb-4">
+                Open for Full-Stack &amp; Security Engineering Roles.
+              </h2>
+              <p className="text-sm text-[#475569] leading-[1.7] max-w-[42ch]">
+                Available for full-time engineering roles, application security teams, and technical discussions around my PoCs and research.
+              </p>
+            </div>
+
+            <div>
+              <a
+                href={personalInfo.resume}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-3 text-sm font-semibold tracking-tight transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+              >
+                <ArrowDownToLine className="w-4 h-4" aria-hidden="true" />
+                <span>Download CV (PDF)</span>
+              </a>
+            </div>
           </motion.div>
 
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8">
-            <ContactLink
-              href={`mailto:${personalInfo.email}`}
-              icon={<Mail className="w-5 h-5" />}
-              label="Email"
-              value={personalInfo.email}
-              color="primary"
-            />
-            <ContactLink
+          {/* Right 7 cols: 3 Precision 1px-Divided Direct-Action Rows */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
+            className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] divide-y divide-[#E2E8F0] flex flex-col justify-center"
+          >
+            {/* 1. Email (1-Click Copy) */}
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="group w-full px-5 sm:px-8 lg:px-10 py-6 sm:py-7 flex items-center justify-between gap-4 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
+              aria-label={`Copy email address ${personalInfo.email}`}
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <Mail
+                  className="w-[18px] h-[18px] shrink-0 text-[#2563EB]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#475569] mb-0.5">
+                    Email
+                  </span>
+                  <span className="block text-sm sm:text-base font-semibold text-[#0F172A] truncate">
+                    {personalInfo.email}
+                  </span>
+                </div>
+              </div>
+
+              <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#475569] group-hover:text-[#2563EB] transition-colors">
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
+                    <span className="text-[#2563EB]">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </span>
+            </button>
+
+            {/* 2. GitHub */}
+            <a
               href={personalInfo.github}
-              icon={<FaGithub className="w-5 h-5" />}
-              label="GitHub"
-              value="MDPN23"
-              color="white"
-            />
-            <ContactLink
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-full px-5 sm:px-8 lg:px-10 py-6 sm:py-7 flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <FaGithub
+                  className="w-[18px] h-[18px] shrink-0 text-[#0F172A]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#475569] mb-0.5">
+                    GitHub
+                  </span>
+                  <span className="block text-sm sm:text-base font-semibold text-[#0F172A] truncate">
+                    github.com/{personalInfo.githubHandle}
+                  </span>
+                </div>
+              </div>
+
+              <span className="shrink-0 inline-flex items-center gap-1 font-mono text-xs font-medium text-[#475569] group-hover:text-[#2563EB] transition-colors">
+                <span>Profile</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+
+            {/* 3. LinkedIn */}
+            <a
               href={personalInfo.linkedin}
-              icon={<FaLinkedin className="w-5 h-5" />}
-              label="LinkedIn"
-              value="Connect"
-              color="blue"
-            />
-          </div>
-        </motion.div>
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-full px-5 sm:px-8 lg:px-10 py-6 sm:py-7 flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <FaLinkedin
+                  className="w-[18px] h-[18px] shrink-0 text-[#2563EB]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#475569] mb-0.5">
+                    LinkedIn
+                  </span>
+                  <span className="block text-sm sm:text-base font-semibold text-[#0F172A] truncate">
+                    Muhammad Dzikri Pandu Nareswara
+                  </span>
+                </div>
+              </div>
 
-        <motion.div
-          className="relative w-240 h-240 mx-auto mt-[-16rem] mb-[-48rem] pointer-events-none"
-        >
-          <Image
-            src="/circular.png"
-            alt="Logo"
-            fill
-            sizes="1200px"
-            className="object-contain opacity-5 transition-opacity duration-1000"
-          />
-        </motion.div>
+              <span className="shrink-0 inline-flex items-center gap-1 font-mono text-xs font-medium text-[#475569] group-hover:text-[#2563EB] transition-colors">
+                <span>Connect</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+          </motion.div>
+        </div>
 
-        <footer className="mt-64 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-muted-foreground">
-          <div className="flex flex-col items-center md:items-start gap-1">
-            <p className="font-bold text-white tracking-tight">© {new Date().getFullYear()} {personalInfo.name}</p>
-            <p className="opacity-50">All rights reserved.</p>
-          </div>
-          <div className="flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.2em] opacity-40">
-            <span>Secure by Design</span>
-            <div className="w-1 h-1 rounded-full bg-primary" />
-            <span>Adversarial by Nature</span>
-          </div>
+        {/* Copyright-Only Footer */}
+        <footer className="px-5 sm:px-8 lg:px-12 py-6 bg-[#F8FAFC] text-xs text-[#475569]">
+          <p className="font-medium text-[#0F172A]">
+            © 2026 {personalInfo.name}
+          </p>
         </footer>
       </div>
     </section>
-  );
-}
-
-function ContactLink({ href, icon, label, value, color }: {
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  color: "primary" | "white" | "blue";
-}) {
-  const colorClasses = {
-    primary: "bg-primary/10 text-primary",
-    white: "bg-white/10 text-white",
-    blue: "bg-blue-500/10 text-blue-400",
-  };
-
-  const glowClasses = {
-    primary: "group-hover:shadow-[0_0_30px_oklch(var(--primary)/0.2)] group-hover:border-primary/30",
-    white: "group-hover:shadow-[0_0_30px_oklch(0.99_0.01_260/0.1)] group-hover:border-white/20",
-    blue: "group-hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] group-hover:border-blue-400/30",
-  };
-
-  return (
-    <motion.div
-      whileHover={{ y: -8, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 400, damping: 15 }}
-    >
-      <Link
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`flex items-center gap-4 p-5 md:p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition-all duration-300 group min-w-[220px] ${glowClasses[color]}`}
-      >
-        <div className={`p-3 rounded-xl ${colorClasses[color]} group-hover:rotate-12 group-hover:scale-110 transition-all duration-500`}>
-          {icon}
-        </div>
-        <div className="flex flex-col items-start text-left">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1 font-bold">{label}</span>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-white/80 group-hover:text-white transition-colors tracking-tight">{value}</span>
-            <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-0 group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </div>
-        </div>
-      </Link>
-    </motion.div>
   );
 }

@@ -1,114 +1,276 @@
+export type ProjectFilterGroup = "Full-Stack Systems" | "Security & PoC";
+
+export interface ProjectActionLink {
+  label: "PoC" | "GitHub" | "Live";
+  href: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  filterGroup: ProjectFilterGroup;
+  summary: string;
+  tags: string[];
+  highlight: string;
+  links: ProjectActionLink[];
+}
+
+export interface CapabilityItem {
+  index: string;
+  title: string;
+  description: string;
+  proof: string;
+  proofHref: string;
+  tag: string;
+}
+
+export interface ResearchItem {
+  index: string;
+  title: string;
+  status: "In Progress" | "Published";
+  type: string;
+  description: string;
+  year: string;
+  institution: string;
+  award?: string;
+  link?: string;
+}
+
 export const personalInfo = {
+  monogram: "MDPN",
   name: "Muhammad Dzikri Pandu Nareswara",
-  nickname: "Nareswara",
-  role: "Adversarial Engineer & Security Researcher",
-  headline: "I build secure systems and break insecure ones.",
-  subHeadline: "Bridging the gap between IEEE-standard cryptographic research and high-performance, real-world application security.",
-  bio: "I am a solution-oriented engineer dedicated to helping businesses build secure and high-performance digital foundations. By integrating adversarial insights with a deep understanding of business needs, I provide technical solutions that safeguard growth and ensure long-term resilience in an evolving digital landscape.",
+  nickname: "Nares",
+  role: "Full-Stack & Security Engineer",
+  headline: "Full-Stack & Security Engineer.",
+  valueProposition:
+    "I engineer production TypeScript systems and test them adversarially — grounded in smart contract hardening, zero-knowledge architecture, and IEEE-awarded cryptographic research.",
   email: "mdpnnareswara@gmail.com",
   linkedin: "https://www.linkedin.com/in/muhammad-dzikri-pandu-nareswara/",
   github: "https://github.com/MDPN23",
+  githubHandle: "MDPN23",
   resume: "/docs/resume.pdf",
 };
 
 export const navigationLinks = [
-  { label: "Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
   { label: "Capabilities", href: "#capabilities" },
+  { label: "PoC & Projects", href: "#projects" },
+  { label: "Research", href: "#research" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const coreCapabilities = [
+export const heroMetadata = [
   {
+    number: "01",
+    label: "Core Expertise",
+    title: "Full-Stack & AppSec",
+  },
+  {
+    number: "02",
+    label: "Research Focus",
+    title: "DeFi & Cryptography",
+  },
+  {
+    number: "03",
+    label: "Portfolio Focus",
+    title: "Web Systems & Security PoCs",
+  },
+  {
+    number: "04",
+    label: "Academic Level",
+    title: "MSc Cybersecurity · IEEE Award",
+  },
+];
+
+export const coreCapabilities: CapabilityItem[] = [
+  {
+    index: "01",
     title: "Security Architecture",
-    description: "Designing Security-First architectures that safeguard not only technical systems but also critical business processes and financial integrity.",
-    tag: "Integrity",
+    description:
+      "Designing defense-in-depth web and data architectures with client-side AES-256 zero-knowledge encryption, least-privilege RBAC, and ISO/IEC 27001-aligned controls.",
+    proof: "Secure Vault · IEEE AES-256 Paper",
+    proofHref: "#projects",
+    tag: "Architecture",
   },
   {
+    index: "02",
     title: "Adversarial Analysis",
-    description: "Analyzing evolving cyber threats in the digital era to provide strategic countermeasures that protect long-term business continuity.",
-    tag: "Defense",
+    description:
+      "Auditing smart contracts and web applications for accounting desyncs, MEV vectors, replay flaws, and OWASP Top 10 vulnerabilities with reproducible PoCs.",
+    proof: "KiloVault Security PR · MSc Bridge Research",
+    proofHref: "#projects",
+    tag: "Audit & PoC",
   },
   {
+    index: "03",
     title: "Full-Stack Execution",
-    description: "Developing high-performance, resilient systems engineered to fulfill complex business needs through robust and secure technology.",
-    tag: "Performance",
+    description:
+      "Shipping fast, maintainable production systems end-to-end with Next.js, TypeScript, and PostgreSQL — strict schema validation and clean, reliable UX.",
+    proof: "Accellabs ERP · Tirta Siaga GIS · NVM Run",
+    proofHref: "#projects",
+    tag: "Systems",
   },
 ];
 
-export const projects = [
+export const skillGroups = {
+  engineering: [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "Solidity",
+    "Tailwind CSS",
+    "REST APIs",
+    "Docker",
+  ],
+  security: [
+    "OWASP Top 10",
+    "Threat Modeling",
+    "Smart Contract Auditing",
+    "AES-256 Cryptography",
+    "Zero-Knowledge Design",
+    "Adversarial PoC Testing",
+    "MEV & Replay Mitigation",
+    "Access Control Hardening",
+  ],
+};
 
+export const projects: ProjectItem[] = [
   {
-    title: "Accellabs ERP",
-    category: "Enterprise System",
-    description: "Modern ERP solution for managing finance, inventory, HR, and POS in one integrated dashboard. Built for operational speed and ease of daily use.",
-    tags: ["NextJs", "PostgreSQL", "AES-256"],
-    link: "https://erp-dummy.vercel.app/",
-    metric: "ISO/IEC 27001 Ready",
+    id: "kilo-land-vault",
+    index: "01",
+    title: "Kilo Land Vault Hardening",
+    category: "DeFi Security & PoC",
+    filterGroup: "Security & PoC",
+    summary:
+      "Hardened an AI-powered DeFi vault against withdrawal accounting desyncs and bot/MEV abuse. Implemented proportional withdrawal math, ERC-20 liquidity checks, cooldown rate-limiting, and NAV synchronization verified by PoC tests.",
+    tags: ["Solidity", "DeFi", "Smart Contract Audit", "MEV Mitigation"],
+    highlight: "Merged PR #8",
+    links: [
+      {
+        label: "PoC",
+        href: "https://github.com/tamago-labs/kilolend-xyz/pull/8",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/tamago-labs/kilolend-xyz/pull/8",
+      },
+    ],
   },
   {
-    title: "Company Profile Website",
-    category: "Company Profile",
-    description: "Company profile website for Caritaalam — showcasing brand identity, services, and company content with optimized SEO performance.",
-    tags: ["React", "TypeScript", "SEO"],
-    link: "https://www.caritaalam.com/",
-    metric: "Web Development",
-  },
-  {
-    title: "Tirta Siaga Bantul",
-    category: "GIS Website",
-    description: "Advanced GIS platform for mapping and monitoring water springs across Bantul Regency. Features spatial data visualization and environmental distribution analysis to support sustainable water resource management.",
-    tags: ["React", "TypeScript", "Leaflet", "GIS"],
-    link: "https://tirtasiagabantul.vercel.app/",
-    metric: "GIS Web Application",
-  },
-  {
-    title: "Kilo Land Vault",
-    category: "DeFi Protocol",
-    description: "Security hardening for KiloVault: proportional withdrawal accounting, ERC-20 liquidity enforcement, bot cooldown rate-limiting, NAV synchronization, and fee claim path — ensuring correctness and MEV resistance on an AI-powered DeFi vault.",
-    tags: ["Solidity", "DeFi", "Security", "Smart Contract Audit"],
-    link: "https://github.com/tamago-labs/kilolend-xyz/pull/8",
-    metric: "MEV Resistant",
-  },
-  {
-    title: "NVM Run",
-    category: "Event Ticketing",
-    description: "Ticketing platform for the NVM RUN half-marathon event. Streamlines participant registration, race category selection, and online ticket management.",
-    tags: ["Next", "TypeScript", "Ticketing"],
-    link: "https://nvm-ticketing.vercel.app/",
-    metric: "Event Platform",
-  },
-  {
+    id: "secure-vault",
+    index: "02",
     title: "Secure Vault",
-    category: "Security Tool",
-    description: "Zero-knowledge password manager — all encryption happens client-side before data is stored locally. The server never touches plaintext user credentials.",
-    tags: ["Zero-Knowledge", "AES-256", "Local Storage"],
-    link: "https://securevault-mdpn.vercel.app/",
-    metric: "Zero-Knowledge Architecture",
+    category: "Cryptography PoC",
+    filterGroup: "Security & PoC",
+    summary:
+      "Zero-knowledge credential vault where all AES-256 encryption and key derivation execute strictly client-side via Web Crypto. Eliminates server-side plaintext exposure even under full backend compromise.",
+    tags: ["TypeScript", "Zero-Knowledge", "AES-256", "Web Crypto"],
+    highlight: "Zero-Knowledge",
+    links: [
+      {
+        label: "Live",
+        href: "https://securevault-mdpn.vercel.app/",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/MDPN23",
+      },
+    ],
+  },
+  {
+    id: "accellabs-erp",
+    index: "03",
+    title: "Accellabs ERP",
+    category: "Full-Stack Web App",
+    filterGroup: "Full-Stack Systems",
+    summary:
+      "Unified multi-module ERP consolidating finance, inventory, HR, and POS into a single type-safe Next.js & PostgreSQL platform, with AES-256 protection on sensitive records.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "AES-256"],
+    highlight: "ISO/IEC 27001 Ready",
+    links: [
+      {
+        label: "Live",
+        href: "https://erp-dummy.vercel.app/",
+      },
+    ],
+  },
+  {
+    id: "tirta-siaga-bantul",
+    index: "04",
+    title: "Tirta Siaga Bantul",
+    category: "Geospatial Web App",
+    filterGroup: "Full-Stack Systems",
+    summary:
+      "Interactive GIS platform mapping and monitoring water springs across Bantul Regency, pairing Leaflet spatial visualization with regional environmental distribution analytics.",
+    tags: ["React", "TypeScript", "Leaflet", "GIS"],
+    highlight: "Spatial GIS",
+    links: [
+      {
+        label: "Live",
+        href: "https://tirtasiagabantul.vercel.app/",
+      },
+    ],
+  },
+  {
+    id: "nvm-run",
+    index: "05",
+    title: "NVM Run Ticketing",
+    category: "Event Platform",
+    filterGroup: "Full-Stack Systems",
+    summary:
+      "End-to-end registration and digital ticketing platform for the NVM RUN half-marathon — handling race category selection, participant verification, and automated ticket issuance.",
+    tags: ["Next.js", "TypeScript", "Ticketing", "Full-Stack"],
+    highlight: "Production",
+    links: [
+      {
+        label: "Live",
+        href: "https://nvm-ticketing.vercel.app/",
+      },
+    ],
+  },
+  {
+    id: "caritaalam-web",
+    index: "06",
+    title: "Caritaalam Web Platform",
+    category: "Web Architecture",
+    filterGroup: "Full-Stack Systems",
+    summary:
+      "Re-engineered web platform built with React and TypeScript, focusing on clean semantic document structure, fast Core Web Vitals, and structured SEO discoverability.",
+    tags: ["React", "TypeScript", "SEO", "Performance"],
+    highlight: "Web Performance",
+    links: [
+      {
+        label: "Live",
+        href: "https://www.caritaalam.com/",
+      },
+    ],
   },
 ];
 
-export const research = [
+export const research: ResearchItem[] = [
   {
+    index: "01",
     title: "Mitigating Double Spending & Replay Attacks in DeFi Bridges",
     status: "In Progress",
     type: "MSc Thesis",
-    description: "Novel cryptographic approach to cross-chain liquidity protection for next-gen DeFi protocols.",
-    year: "On Going",
+    description:
+      "Investigating cross-chain message verification and cryptographic state proofs to prevent double-spending and replay exploits across decentralized liquidity bridges.",
+    year: "2025 — Present",
     institution: "Telkom University",
   },
   {
+    index: "02",
     title: "Secure Implementation of Population Data Encryption Using AES-256",
     status: "Published",
-    type: "Academic Paper",
-    description: "Award-winning research on optimizing high-volume data encryption without compromising performance.",
+    type: "IEEE Conference Paper",
+    description:
+      "Designed and benchmarked a high-throughput AES-256 encryption pipeline for sensitive population datasets, preserving cryptographic integrity without degrading production query latency.",
     year: "2024",
-    link: "#",
     institution: "IEEE SCOReD",
+    award: "IEEE Best Paper Award",
   },
 ];
-
-export const skills = {
-  technical: ["TypeScript", "Next.js", "Python", "Solidity", "Node.js", "PostgreSQL"],
-  security: ["OWASP Top 10", "Cryptographic Design", "Threat Modeling", "Adversarial Testing"],
-};
