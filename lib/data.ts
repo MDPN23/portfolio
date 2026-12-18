@@ -1,22 +1,3 @@
-export type ProjectFilterGroup = "Full-Stack Systems" | "Security & PoC";
-
-export interface ProjectActionLink {
-  label: "PoC" | "GitHub" | "Live";
-  href: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  index: string;
-  title: string;
-  category: string;
-  filterGroup: ProjectFilterGroup;
-  summary: string;
-  tags: string[];
-  highlight: string;
-  links: ProjectActionLink[];
-}
-
 export interface CapabilityItem {
   index: string;
   title: string;
@@ -54,10 +35,10 @@ export const personalInfo = {
 };
 
 export const navigationLinks = [
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "PoC & Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
-  { label: "Contact", href: "#contact" },
+  { label: "Capabilities", href: "/#capabilities" },
+  { label: "Case Studies", href: "/projects" },
+  { label: "Research", href: "/#research" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const heroMetadata = [
@@ -137,119 +118,6 @@ export const skillGroups = {
     "Access Control Hardening",
   ],
 };
-
-export const projects: ProjectItem[] = [
-  {
-    id: "kilo-land-vault",
-    index: "01",
-    title: "Kilo Land Vault Hardening",
-    category: "DeFi Security & PoC",
-    filterGroup: "Security & PoC",
-    summary:
-      "Hardened an AI-powered DeFi vault against withdrawal accounting desyncs and bot/MEV abuse. Implemented proportional withdrawal math, ERC-20 liquidity checks, cooldown rate-limiting, and NAV synchronization verified by PoC tests.",
-    tags: ["Solidity", "DeFi", "Smart Contract Audit", "MEV Mitigation"],
-    highlight: "Merged PR #8",
-    links: [
-      {
-        label: "PoC",
-        href: "https://github.com/tamago-labs/kilolend-xyz/pull/8",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/tamago-labs/kilolend-xyz/pull/8",
-      },
-    ],
-  },
-  {
-    id: "secure-vault",
-    index: "02",
-    title: "Secure Vault",
-    category: "Cryptography PoC",
-    filterGroup: "Security & PoC",
-    summary:
-      "Zero-knowledge credential vault where all AES-256 encryption and key derivation execute strictly client-side via Web Crypto. Eliminates server-side plaintext exposure even under full backend compromise.",
-    tags: ["TypeScript", "Zero-Knowledge", "AES-256", "Web Crypto"],
-    highlight: "Zero-Knowledge",
-    links: [
-      {
-        label: "Live",
-        href: "https://securevault-mdpn.vercel.app/",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/MDPN23",
-      },
-    ],
-  },
-  {
-    id: "accellabs-erp",
-    index: "03",
-    title: "Accellabs ERP",
-    category: "Full-Stack Web App",
-    filterGroup: "Full-Stack Systems",
-    summary:
-      "Unified multi-module ERP consolidating finance, inventory, HR, and POS into a single type-safe Next.js & PostgreSQL platform, with AES-256 protection on sensitive records.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "AES-256"],
-    highlight: "ISO/IEC 27001 Ready",
-    links: [
-      {
-        label: "Live",
-        href: "https://erp-dummy.vercel.app/",
-      },
-    ],
-  },
-  {
-    id: "tirta-siaga-bantul",
-    index: "04",
-    title: "Tirta Siaga Bantul",
-    category: "Geospatial Web App",
-    filterGroup: "Full-Stack Systems",
-    summary:
-      "Interactive GIS platform mapping and monitoring water springs across Bantul Regency, pairing Leaflet spatial visualization with regional environmental distribution analytics.",
-    tags: ["React", "TypeScript", "Leaflet", "GIS"],
-    highlight: "Spatial GIS",
-    links: [
-      {
-        label: "Live",
-        href: "https://tirtasiagabantul.vercel.app/",
-      },
-    ],
-  },
-  {
-    id: "nvm-run",
-    index: "05",
-    title: "NVM Run Ticketing",
-    category: "Event Platform",
-    filterGroup: "Full-Stack Systems",
-    summary:
-      "End-to-end registration and digital ticketing platform for the NVM RUN half-marathon — handling race category selection, participant verification, and automated ticket issuance.",
-    tags: ["Next.js", "TypeScript", "Ticketing", "Full-Stack"],
-    highlight: "Production",
-    links: [
-      {
-        label: "Live",
-        href: "https://nvm-ticketing.vercel.app/",
-      },
-    ],
-  },
-  {
-    id: "caritaalam-web",
-    index: "06",
-    title: "Caritaalam Web Platform",
-    category: "Web Architecture",
-    filterGroup: "Full-Stack Systems",
-    summary:
-      "Re-engineered web platform built with React and TypeScript, focusing on clean semantic document structure, fast Core Web Vitals, and structured SEO discoverability.",
-    tags: ["React", "TypeScript", "SEO", "Performance"],
-    highlight: "Web Performance",
-    links: [
-      {
-        label: "Live",
-        href: "https://www.caritaalam.com/",
-      },
-    ],
-  },
-];
 
 export const research: ResearchItem[] = [
   {

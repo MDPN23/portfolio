@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { personalInfo } from "@/lib/data";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Mail, Check, Copy, ArrowUpRight, ArrowDownToLine } from "lucide-react";
+import { Mail, Check, Copy, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -44,19 +44,6 @@ export function Contact() {
               <p className="text-sm text-[#475569] leading-[1.7] max-w-[42ch]">
                 Available for full-time engineering roles, application security teams, and technical discussions around my PoCs and research.
               </p>
-            </div>
-
-            <div>
-              <a
-                href={personalInfo.resume}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-3 text-sm font-semibold tracking-tight transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
-              >
-                <ArrowDownToLine className="w-4 h-4" aria-hidden="true" />
-                <span>Download CV (PDF)</span>
-              </a>
             </div>
           </motion.div>
 

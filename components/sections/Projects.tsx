@@ -1,32 +1,57 @@
 "use client";
 
-import { useState } from "react";
-import { projects, type ProjectFilterGroup } from "@/lib/data";
-import { ArrowUpRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  PROJECT_FILTER_GROUPS,
+  type ProjectFilterGroup,
+  type ProjectSummary,
+} from "@/lib/project-types";
+import { ArrowRight, ArrowUpRight, FileText, Network } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type FilterOption = "All" | ProjectFilterGroup;
 
-const FILTER_TABS: FilterOption[] = [
-  "All",
-  "Full-Stack Systems",
-  "Security & PoC",
-];
+const FILTER_TABS: FilterOption[] = ["All", ...PROJECT_FILTER_GROUPS];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Projects() {
+interface ProjectsProps {
+  projects: ProjectSummary[];
+  standalone?: boolean;
+}
+
+export function Projects({ projects, standalone = false }: ProjectsProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+
+  // On the homepage, showcase the 2 newest projects per category (max 6 total)
+  // ordered by Full-Stack & Web3 -> Security & Zero Trust -> AI & Engineering Tools.
+  const displayedPool = useMemo(() => {
+    if (standalone) {
+      return [...projects].sort((a, b) => {
+        const groupDiff =
+          PROJECT_FILTER_GROUPS.indexOf(a.filterGroup) -
+          PROJECT_FILTER_GROUPS.indexOf(b.filterGroup);
+        return groupDiff !== 0 ? groupDiff : a.order - b.order;
+      });
+    }
+
+    const picked: ProjectSummary[] = [];
+    for (const group of PROJECT_FILTER_GROUPS) {
+      const topInGroup = projects
+        .filter((p) => p.filterGroup === group)
+        .slice(0, 2);
+      picked.push(...topInGroup);
+    }
+    return picked.slice(0, 6);
+  }, [projects, standalone]);
 
   const filteredProjects =
     activeFilter === "All"
-      ? projects
-      : projects.filter((p) => p.filterGroup === activeFilter);
+      ? displayedPool
+      : displayedPool.filter((p) => p.filterGroup === activeFilter);
 
-  const getCount = (tab: FilterOption) =>
-    tab === "All"
-      ? projects.length
-      : projects.filter((p) => p.filterGroup === tab).length;
+  const hasMoreProjects = !standalone && projects.length > displayedPool.length;
 
   return (
     <section
@@ -40,22 +65,48 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.4, ease: EASE }}
-          className="px-5 sm:px-8 lg:px-12 py-10 sm:py-12 border-b border-[#E2E8F0] flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          className="px-5 sm:px-8 lg:px-12 py-10 sm:py-12 border-b border-[#E2E8F0] flex flex-col gap-6"
         >
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-2">
-              02 / Proof of Work
-            </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0F172A]">
-              Featured Projects &amp; PoC Showcase
-            </h2>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-2">
+                {standalone
+                  ? "Portfolio Archive · Case Studies & Systems"
+                  : "02 / Proof of Work"}
+              </p>
+              {standalone ? (
+                <h1 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                  Engineering Case Studies &amp; Platforms
+                </h1>
+              ) : (
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0F172A]">
+                  Case Studies, Security &amp; Full-Stack Systems
+                </h2>
+              )}
+              <p className="mt-2 text-sm text-[#475569] max-w-2xl leading-relaxed">
+                Selected full-stack platforms, security architectures, and engineering tools — each with its own dedicated case study page, interactive diagrams, and proof artifacts.
+              </p>
+            </div>
+
+            {hasMoreProjects && (
+              <Link
+                href="/projects"
+                className="group/all inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors self-start lg:self-end shrink-0"
+              >
+                <span>Explore All Work</span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
           </div>
 
-          {/* Crisp Segmented Filter Control with Sliding Active Pill */}
+          {/* Crisp Segmented Filter Control (Categories Only, No Counts) */}
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex flex-wrap items-center border border-[#E2E8F0] rounded-md bg-[#F8FAFC] p-0.5 self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center border border-[#E2E8F0] rounded-md bg-[#F8FAFC] p-0.5 self-start"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab;
@@ -66,7 +117,7 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab)}
-                  className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                  className={`relative inline-flex items-center px-3.5 py-2 rounded-[4px] text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                     isActive
                       ? "text-white"
                       : "text-[#475569] hover:text-[#0F172A]"
@@ -85,13 +136,6 @@ export function Projects() {
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
-                  <span
-                    className={`relative z-10 font-mono text-[10px] tabular-nums ${
-                      isActive ? "text-white/80" : "text-[#64748B]"
-                    }`}
-                  >
-                    {getCount(tab)}
-                  </span>
                 </button>
               );
             })}
@@ -105,7 +149,8 @@ export function Projects() {
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
-              const isSecurity = project.filterGroup === "Security & PoC";
+              const isSecurity =
+                project.filterGroup === "Security & Zero Trust";
 
               return (
                 <motion.article
@@ -116,37 +161,63 @@ export function Projects() {
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{
                     duration: 0.3,
-                    delay: idx * 0.04,
+                    delay: idx * 0.03,
                     ease: EASE,
                   }}
                   className="group bg-[#FFFFFF] hover:bg-[#F8FAFC] transition-colors duration-200 p-6 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
                     {/* Index + Category Row */}
-                    <div className="flex items-center justify-between gap-2 mb-5 font-mono text-[11px]">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[#64748B] tabular-nums">
-                          {project.index}
+                    <div className="flex items-center justify-between gap-2 mb-4 font-mono text-[11px]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-[#64748B] tabular-nums shrink-0">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span className="text-[#CBD5E1]" aria-hidden="true">
                           /
                         </span>
                         <span
-                          className={`uppercase tracking-[0.08em] font-semibold ${
+                          className={`uppercase tracking-[0.08em] font-semibold truncate ${
                             isSecurity ? "text-[#2563EB]" : "text-[#475569]"
                           }`}
                         >
                           {project.category}
                         </span>
                       </div>
-                      <span className="text-[#475569]">
+                      <span className="text-[#475569] shrink-0 text-[10.5px]">
                         {project.highlight}
                       </span>
                     </div>
 
-                    {/* Title */}
+                    {/* Case Study & Diagram Signal Pills */}
+                    {project.hasFullCaseStudy && (
+                      <div className="flex flex-wrap items-center gap-1.5 mb-3">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#EFF6FF] border border-[#BFDBFE] font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                          <FileText className="w-3 h-3" aria-hidden="true" />
+                          <span>Case Study</span>
+                        </span>
+                        {project.diagramCount > 0 && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[10px] font-medium text-[#475569]">
+                            <Network className="w-3 h-3" aria-hidden="true" />
+                            <span>
+                              {project.diagramCount}{" "}
+                              {project.diagramCount === 1
+                                ? "Diagram"
+                                : "Diagrams"}
+                            </span>
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Title (Links to Dedicated Page) */}
                     <h3 className="font-heading text-xl font-bold text-[#0F172A] tracking-[-0.02em] mb-3">
-                      {project.title}
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="hover:text-[#2563EB] transition-colors focus-visible:outline-none focus-visible:underline"
+                      >
+                        {project.title}
+                      </Link>
                     </h3>
 
                     {/* Technical Summary */}
@@ -158,7 +229,7 @@ export function Projects() {
                   <div>
                     {/* Inline Mono Tech Stack */}
                     <div className="flex flex-wrap gap-1.5 mb-5">
-                      {project.tags.map((tag) => (
+                      {project.tags.slice(0, 5).map((tag) => (
                         <span
                           key={tag}
                           className="px-2 py-0.5 bg-[#F1F5F9] text-[#334155] font-mono text-[11px] rounded-sm"
@@ -169,32 +240,45 @@ export function Projects() {
                     </div>
 
                     {/* Crisp Action Links */}
-                    <div className="pt-4 border-t border-[#E2E8F0] flex items-center gap-5">
-                      {project.links.map((action) => (
-                        <a
-                          key={`${project.id}-${action.label}`}
-                          href={action.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`group/link inline-flex items-center gap-1 text-xs font-semibold tracking-tight transition-colors cursor-pointer ${
-                            action.label === "PoC" || action.label === "Live"
-                              ? "text-[#2563EB] hover:text-[#1D4ED8]"
-                              : "text-[#0F172A] hover:text-[#2563EB]"
-                          }`}
-                        >
-                          <span>
-                            {action.label === "PoC"
-                              ? "Inspect PoC"
-                              : action.label === "Live"
-                              ? "Live System"
-                              : "GitHub"}
-                          </span>
-                          <ArrowUpRight
-                            className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ))}
+                    <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="group/cta inline-flex items-center gap-1.5 text-xs font-semibold tracking-tight text-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                      >
+                        <span>
+                          {project.hasFullCaseStudy
+                            ? "Read Case Study"
+                            : "View Overview"}
+                        </span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+
+                      <div className="flex items-center gap-3.5">
+                        {project.links.slice(0, 2).map((action) => (
+                          <a
+                            key={`${project.id}-${action.label}-${action.href}`}
+                            href={action.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link inline-flex items-center gap-0.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer"
+                          >
+                            <span>
+                              {action.label === "PoC"
+                                ? "PoC"
+                                : action.label === "Live"
+                                ? "Live"
+                                : "GitHub"}
+                            </span>
+                            <ArrowUpRight
+                              className="w-3 h-3 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </motion.article>

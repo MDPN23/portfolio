@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowDownToLine } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { heroMetadata, personalInfo } from "@/lib/data";
 
@@ -61,7 +61,7 @@ export function Hero({
               </motion.p>
             </div>
 
-            {/* Crisp Dual CTAs */}
+            {/* Crisp Primary CTA */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -69,26 +69,15 @@ export function Hero({
               className="flex flex-wrap items-center gap-3"
             >
               <Link
-                href="#projects"
+                href="#capabilities"
                 className="group inline-flex items-center justify-center gap-2 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-3 text-sm font-semibold tracking-tight transition-colors cursor-pointer w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
               >
-                <span>Explore PoCs &amp; Projects</span>
+                <span>Get to Know Me</span>
                 <ArrowUpRight
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </Link>
-
-              <a
-                href={personalInfo.resume}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] hover:border-[#0F172A]/30 px-5 py-3 text-sm font-semibold tracking-tight transition-colors cursor-pointer w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
-              >
-                <ArrowDownToLine className="w-4 h-4 text-[#475569]" aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
             </motion.div>
           </div>
 
