@@ -93,7 +93,7 @@ export const coreCapabilities: CapabilityItem[] = [
     title: "Full-Stack Execution",
     description:
       "Shipping fast, maintainable production systems end-to-end with Next.js, TypeScript, and PostgreSQL — strict schema validation and clean, reliable UX.",
-    proof: "Accellabs ERP · Tirta Siaga GIS · NVM Run",
+    proof: "ERP Warkop · Tirta Siaga GIS · NVM Run",
     proofHref: "/projects",
     tag: "Systems",
   },
