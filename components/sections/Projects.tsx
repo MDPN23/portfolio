@@ -7,12 +7,12 @@ import {
   type ProjectFilterGroup,
   type ProjectSummary,
 } from "@/lib/project-types";
-import { ArrowRight, ArrowUpRight, FileText, Network } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Lock, Network } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-type FilterOption = "All" | ProjectFilterGroup;
+type FilterOption = "All" | "Newest" | ProjectFilterGroup;
 
-const FILTER_TABS: FilterOption[] = ["All", ...PROJECT_FILTER_GROUPS];
+const HOMEPAGE_MAX_PER_TAB = 6;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,36 +22,39 @@ interface ProjectsProps {
 }
 
 export function Projects({ projects, standalone = false }: ProjectsProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
+  const defaultTab: FilterOption = standalone ? "All" : "Newest";
+  const filterTabs: FilterOption[] = useMemo(
+    () => [defaultTab, ...PROJECT_FILTER_GROUPS],
+    [defaultTab]
+  );
+  const [activeFilter, setActiveFilter] = useState<FilterOption>(defaultTab);
 
-  // On the homepage, showcase the 2 newest projects per category (max 6 total)
-  // ordered by Full-Stack & Web3 -> Security & Zero Trust -> AI & Engineering Tools.
-  const displayedPool = useMemo(() => {
+  // On standalone /projects: group by category then order, showing all matches.
+  // On homepage: "Newest" shows the 6 newest/top projects overall, and each
+  // category tab shows up to 6 projects from that category.
+  const filteredProjects = useMemo(() => {
     if (standalone) {
-      return [...projects].sort((a, b) => {
+      const sorted = [...projects].sort((a, b) => {
         const groupDiff =
           PROJECT_FILTER_GROUPS.indexOf(a.filterGroup) -
           PROJECT_FILTER_GROUPS.indexOf(b.filterGroup);
         return groupDiff !== 0 ? groupDiff : a.order - b.order;
       });
+      return activeFilter === "All"
+        ? sorted
+        : sorted.filter((p) => p.filterGroup === activeFilter);
     }
 
-    const picked: ProjectSummary[] = [];
-    for (const group of PROJECT_FILTER_GROUPS) {
-      const topInGroup = projects
-        .filter((p) => p.filterGroup === group)
-        .slice(0, 2);
-      picked.push(...topInGroup);
+    if (activeFilter === "Newest") {
+      return projects.slice(0, HOMEPAGE_MAX_PER_TAB);
     }
-    return picked.slice(0, 6);
-  }, [projects, standalone]);
 
-  const filteredProjects =
-    activeFilter === "All"
-      ? displayedPool
-      : displayedPool.filter((p) => p.filterGroup === activeFilter);
+    return projects
+      .filter((p) => p.filterGroup === activeFilter)
+      .slice(0, HOMEPAGE_MAX_PER_TAB);
+  }, [projects, standalone, activeFilter]);
 
-  const hasMoreProjects = !standalone && projects.length > displayedPool.length;
+  const hasMoreProjects = !standalone && projects.length > filteredProjects.length;
 
   return (
     <section
@@ -108,7 +111,7 @@ export function Projects({ projects, standalone = false }: ProjectsProps) {
             aria-label="Filter projects by category"
             className="inline-flex flex-wrap items-center border border-[#E2E8F0] rounded-md bg-[#F8FAFC] p-0.5 self-start"
           >
-            {FILTER_TABS.map((tab) => {
+            {filterTabs.map((tab) => {
               const isActive = activeFilter === tab;
               return (
                 <button
@@ -189,13 +192,15 @@ export function Projects({ projects, standalone = false }: ProjectsProps) {
                       </span>
                     </div>
 
-                    {/* Case Study & Diagram Signal Pills */}
-                    {project.hasFullCaseStudy && (
+                    {/* Case Study, Diagram & Visibility Signal Pills */}
+                    {(project.hasFullCaseStudy || project.privateRepo) && (
                       <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#EFF6FF] border border-[#BFDBFE] font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
-                          <FileText className="w-3 h-3" aria-hidden="true" />
-                          <span>Case Study</span>
-                        </span>
+                        {project.hasFullCaseStudy && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#EFF6FF] border border-[#BFDBFE] font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                            <FileText className="w-3 h-3" aria-hidden="true" />
+                            <span>Case Study</span>
+                          </span>
+                        )}
                         {project.diagramCount > 0 && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[10px] font-medium text-[#475569]">
                             <Network className="w-3 h-3" aria-hidden="true" />
@@ -205,6 +210,12 @@ export function Projects({ projects, standalone = false }: ProjectsProps) {
                                 ? "Diagram"
                                 : "Diagrams"}
                             </span>
+                          </span>
+                        )}
+                        {project.privateRepo && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#F8FAFC] border border-[#CBD5E1] font-mono text-[10px] font-medium text-[#334155]">
+                            <Lock className="w-3 h-3" aria-hidden="true" />
+                            <span>Private repo</span>
                           </span>
                         )}
                       </div>
@@ -266,11 +277,12 @@ export function Projects({ projects, standalone = false }: ProjectsProps) {
                             className="group/link inline-flex items-center gap-0.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer"
                           >
                             <span>
-                              {action.label === "PoC"
-                                ? "PoC"
-                                : action.label === "Live"
-                                ? "Live"
-                                : "GitHub"}
+                              {action.name ||
+                                (action.label === "PoC"
+                                  ? "PoC"
+                                  : action.label === "Live"
+                                  ? "Live"
+                                  : "GitHub")}
                             </span>
                             <ArrowUpRight
                               className="w-3 h-3 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"

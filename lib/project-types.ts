@@ -46,6 +46,7 @@ export interface ProjectSummary {
   tags: string[];
   highlight: string;
   hasFullCaseStudy: boolean;
+  privateRepo?: boolean;
   diagramCount: number;
   metrics: CaseStudyMetric[];
   gallery: CaseStudyMedia[];

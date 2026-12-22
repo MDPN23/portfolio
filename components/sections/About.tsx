@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { coreCapabilities, skillGroups } from "@/lib/data";
+import { coreCapabilities, engineeringStackGroups } from "@/lib/data";
 import { Shield, SearchCode, Terminal, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -114,50 +114,38 @@ export function About() {
             transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
             className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] bg-[#F8FAFC] px-5 sm:px-8 lg:px-10 py-8 sm:py-10 flex flex-col justify-between gap-8"
           >
-            <div className="space-y-8">
-              {/* Group 1: Engineering Stack */}
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0]">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0F172A]">
-                    Engineering Stack
-                  </h3>
-                  <span className="font-mono text-[11px] text-[#475569] tabular-nums">
-                    {skillGroups.engineering.length} items
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {skillGroups.engineering.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors rounded-sm font-mono text-xs text-[#0F172A]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0F172A]">
+                  Engineering Stack
+                </h3>
+                <span className="font-mono text-[11px] text-[#2563EB] tabular-nums">
+                  {engineeringStackGroups.length} layers
+                </span>
               </div>
 
-              {/* Group 2: Security & Audit Tools */}
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0]">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0F172A]">
-                    Security &amp; Audit Tools
-                  </h3>
-                  <span className="font-mono text-[11px] text-[#2563EB] tabular-nums">
-                    {skillGroups.security.length} domains
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {skillGroups.security.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#2563EB]/50 transition-colors rounded-sm font-mono text-xs text-[#0F172A]"
-                    >
-                      {skill}
+              {engineeringStackGroups.map((group) => (
+                <div key={group.title}>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#475569]">
+                      {group.title}
+                    </h4>
+                    <span className="font-mono text-[10.5px] text-[#64748B] tabular-nums">
+                      {group.items.length}
                     </span>
-                  ))}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors rounded-sm font-mono text-xs text-[#0F172A]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
 
             <div className="pt-6 border-t border-[#E2E8F0] font-mono text-[11px] text-[#475569] leading-relaxed">

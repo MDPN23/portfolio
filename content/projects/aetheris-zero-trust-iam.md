@@ -27,10 +27,10 @@ metrics:
     value: "10s Fail-Closed"
 links:
   - label: "GitHub"
-    name: "aetheris-iam"
+    name: "IAM Repo"
     href: "https://github.com/MDPN23/aetheris-iam"
   - label: "Repo"
-    name: "secure-grpc-gateway"
+    name: "gRPC Repo"
     href: "https://github.com/MDPN23/secure-grpc-gateway"
   - label: "Repo"
     name: "aetheris-mvp"

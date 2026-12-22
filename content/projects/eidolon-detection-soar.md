@@ -27,7 +27,8 @@ metrics:
     value: "0.000000"
 links:
   - label: "GitHub"
-    href: "https://github.com/MDPN23"
+    name: "Eidolon Repo"
+    href: "https://github.com/MDPN23/Eidolon"
 gallery: []
 ---
 

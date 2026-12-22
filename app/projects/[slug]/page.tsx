@@ -8,6 +8,7 @@ import {
   Calendar,
   ExternalLink,
   FileText,
+  Lock,
   Network,
   UserCheck,
 } from "lucide-react";
@@ -140,6 +141,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         ? "Interactive Diagram"
                         : "Interactive Diagrams"}
                     </span>
+                  </span>
+                )}
+                {project.privateRepo && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#F8FAFC] border border-[#CBD5E1] font-mono text-[10px] font-medium text-[#334155]">
+                    <Lock className="w-3 h-3" aria-hidden="true" />
+                    <span>Private repo</span>
                   </span>
                 )}
               </div>

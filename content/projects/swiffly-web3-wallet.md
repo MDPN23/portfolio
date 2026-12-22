@@ -16,6 +16,7 @@ tags:
   - Viem & EVM RPC
   - WebSocket
 hasFullCaseStudy: true
+privateRepo: true
 metrics:
   - label: "Verified Commits"
     value: "55 Commits"
@@ -29,8 +30,6 @@ links:
   - label: "Live"
     name: "Open Live Prototype"
     href: "https://dev-fe-swiffly.mdpn.my.id/receive"
-  - label: "GitHub"
-    href: "https://github.com/MDPN23"
 gallery: []
 ---
 

@@ -7,6 +7,11 @@ export interface CapabilityItem {
   tag: string;
 }
 
+export interface StackGroup {
+  title: string;
+  items: string[];
+}
+
 export interface ResearchItem {
   index: string;
   title: string;
@@ -71,7 +76,7 @@ export const coreCapabilities: CapabilityItem[] = [
     description:
       "Designing defense-in-depth web and data architectures with client-side AES-256 zero-knowledge encryption, least-privilege RBAC, and ISO/IEC 27001-aligned controls.",
     proof: "Secure Vault · IEEE AES-256 Paper",
-    proofHref: "#projects",
+    proofHref: "/projects",
     tag: "Architecture",
   },
   {
@@ -79,8 +84,8 @@ export const coreCapabilities: CapabilityItem[] = [
     title: "Adversarial Analysis",
     description:
       "Auditing smart contracts and web applications for accounting desyncs, MEV vectors, replay flaws, and OWASP Top 10 vulnerabilities with reproducible PoCs.",
-    proof: "KiloVault Security PR · MSc Bridge Research",
-    proofHref: "#projects",
+    proof: "KiloLend Security PR · MSc Bridge Research",
+    proofHref: "/projects",
     tag: "Audit & PoC",
   },
   {
@@ -89,35 +94,58 @@ export const coreCapabilities: CapabilityItem[] = [
     description:
       "Shipping fast, maintainable production systems end-to-end with Next.js, TypeScript, and PostgreSQL — strict schema validation and clean, reliable UX.",
     proof: "Accellabs ERP · Tirta Siaga GIS · NVM Run",
-    proofHref: "#projects",
+    proofHref: "/projects",
     tag: "Systems",
   },
 ];
 
-export const skillGroups = {
-  engineering: [
-    "TypeScript",
-    "Next.js",
-    "React",
-    "Node.js",
-    "Python",
-    "PostgreSQL",
-    "Solidity",
-    "Tailwind CSS",
-    "REST APIs",
-    "Docker",
-  ],
-  security: [
-    "OWASP Top 10",
-    "Threat Modeling",
-    "Smart Contract Auditing",
-    "AES-256 Cryptography",
-    "Zero-Knowledge Design",
-    "Adversarial PoC Testing",
-    "MEV & Replay Mitigation",
-    "Access Control Hardening",
-  ],
-};
+export const engineeringStackGroups: StackGroup[] = [
+  {
+    title: "Back-End",
+    items: [
+      "Node.js",
+      "TypeScript",
+      "Express/Next.js API",
+      "GraphQL (Apollo Federation v2, DataLoader)",
+      "gRPC",
+      "WebSockets",
+      "NextAuth v5",
+      "Zod",
+    ],
+  },
+  {
+    title: "Front-End",
+    items: [
+      "React",
+      "Next.js (App Router)",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Framer Motion",
+    ],
+  },
+  {
+    title: "Database & Storage",
+    items: [
+      "PostgreSQL",
+      "Prisma",
+      "Supabase",
+      "Redis",
+      "Cloudflare R2 / AWS S3 (Presigned URLs)",
+    ],
+  },
+  {
+    title: "Infra & Security",
+    items: [
+      "Docker",
+      "Caddy",
+      "PM2",
+      "Cloudflare",
+      "Keycloak",
+      "Open Policy Agent (OPA)",
+      "Linux",
+    ],
+  },
+];
 
 export const research: ResearchItem[] = [
   {

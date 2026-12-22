@@ -1,6 +1,6 @@
 ---
 order: 7
-title: "Kilo Land Vault Hardening"
+title: "KiloLend Vault Hardening"
 subtitle: "Smart contract security review and merged fixes preventing withdrawal accounting desyncs and MEV abuse on an AI-managed DeFi vault."
 category: "DeFi Security & PoC"
 filterGroup: "Security & Zero Trust"
@@ -32,7 +32,7 @@ gallery: []
 
 ## 1. Security Context
 
-AI-managed DeFi vaults move liquidity across strategies on a rolling basis. That dynamic rebalancing creates tight invariants between user share balances, available on-chain ERC-20 liquidity, and Net Asset Value (NAV) updates. During my review of Kilo Land's vault contracts, I found that gaps in proportional withdrawal math and missing rate controls left room for accounting drift and MEV extraction during stale NAV windows or concurrent withdrawals.
+AI-managed DeFi vaults move liquidity across strategies on a rolling basis. That dynamic rebalancing creates tight invariants between user share balances, available on-chain ERC-20 liquidity, and Net Asset Value (NAV) updates. During my review of KiloLend's vault contracts, I found that gaps in proportional withdrawal math and missing rate controls left room for accounting drift and MEV extraction during stale NAV windows or concurrent withdrawals.
 
 ## 2. Controls Implemented
 
